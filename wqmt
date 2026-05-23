@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>无期迷途恋爱测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f2f4f6;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 24px 16px;
+        }
+
+        .test-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .header {
+            padding: 28px 24px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eaeef2;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e4e;
+            letter-spacing: -0.3px;
+        }
+
+        .header p {
+            color: #7a8e9e;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        .questions-area {
+            padding: 20px 24px;
+        }
+
+        .question-item {
+            margin-bottom: 32px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .question-text {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1f2f3a;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .question-num {
+            color: #8aa0ae;
+            font-weight: normal;
+            font-size: 0.85rem;
+            margin-right: 8px;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-left: 6px;
+        }
+
+        .option {
+            padding: 10px 16px;
+            background: #f8f9fb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+            color: #2c4c6c;
+            border: 1px solid #e2e8f0;
+        }
+
+        .option:hover {
+            background: #eef2f7;
+            border-color: #cbdbe0;
+        }
+
+        .option.selected {
+            background: #d4e0ec;
+            border-color: #8aaec4;
+            color: #1e3a4d;
+            font-weight: 500;
+        }
+
+        .submit-area {
+            padding: 8px 24px 28px 24px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: #2c5f7a;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 260px;
+            transition: background 0.2s;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .submit-btn:hover {
+            background: #1e4660;
+        }
+
+        .result-area {
+            margin: 0 24px 28px 24px;
+            padding: 20px;
+            background: #f0f4f8;
+            border-radius: 18px;
+            text-align: center;
+            display: none;
+        }
+
+        .result-area.show {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .result-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #5e7f97;
+            margin-bottom: 10px;
+        }
+
+        .result-content {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #1f4a6e;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reset-area {
+            text-align: center;
+            padding: 8px 24px 28px 24px;
+            border-top: 1px solid #eef2f5;
+            margin-top: 8px;
+        }
+
+        .reset-btn {
+            background: none;
+            border: 1px solid #cbdae6;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            color: #6b8aa8;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #eef2f6;
+        }
+
+        .footer-note {
+            font-size: 0.7rem;
+            text-align: center;
+            color: #9bb2c4;
+            padding: 16px 24px 24px;
+            border-top: 1px solid #eef2f5;
+        }
+    </style>
+</head>
+<body>
+<div class="test-container">
+    <div class="header">
+        <h1>无期迷途恋爱测试</h1>
+        <p>谁是你的无期专属女友</p>
+    </div>
+
+    <div class="questions-area" id="questionsArea"></div>
+
+    <div class="submit-area">
+        <button class="submit-btn" id="submitBtn">提交问卷</button>
+    </div>
+
+    <div class="result-area" id="resultArea">
+        <div class="result-title">你的无期迷途专属女友</div>
+        <div class="result-content" id="resultContent"></div>
+    </div>
+
+    <div class="reset-area">
+        <button class="reset-btn" id="resetBtn">重新测试</button>
+    </div>
+    <div class="footer-note">
+        谁是你的新娘，我是你的新娘
+    </div>
+</div>
+
+<script>
+    // 题库区域
+    const QUESTIONS = [
+        { text: "你的星座", options: ["风象", "水象", "土象", "火象"] },
+        { text: "你认为自己的魅力属于", options: ["魅魔", "魅魔，但只对特定人群生效", "正常人", "超差的，没人喜欢我"] },
+        { text: "关于礼物，你的想法", options: ["想送就送了，不在乎回礼", "无所谓价格，但希望收到回礼", "一定要收到价格匹配的回礼", "很少送礼物"] },
+        { text: "你希望另一半的财富状况", options: ["我要入赘豪门", "小富小贵", "平淡是真", "我就喜欢穷的"] },
+        { text: "突如其来的大雨破坏了你和另一半的出行计划，你希望", options: ["窝在沙发里看一天电影", "听着雨声做爱", "处理各自的工作", "躺在一起看书"] },
+        { text: "对于伴侣，你更偏向于", options: ["女王气质，让我跪倒在她脚边", "忠诚小狗，跪倒在我脚边", "就不能平等一点吗", "温柔妈妈，不让我养狗，也不让我当狗"] },
+        { text: "对于开放式关系的看法", options: ["完全接受", "完全不接受", "如果可以，我希望只有自己这一端开放", "如果可以，我希望只有女友那一端开放", "为了女友，可以接受"] },
+        { text: "喜欢的女人已经有了交往对象，但暗示你可以当她的小三", options: ["立刻接受", "受道德束缚，有些犹豫", "好恶心，立刻和她断绝往来", "不甘心，假装接受，日后挖墙脚"] },
+        { text: "偶然间得到了喜欢的女人的仿生人", options: ["尊敬她，呵护她", "立刻大做特做", "让她成为自己的女友", "献给喜欢的人，得到她的喜爱"] },
+        { text: "吵架的时候，女友突然拉着你要angry sex", options: ["滚滚滚，你有病吧", "好刺激，入死我", "我生气的时候也这么美吗", "必须先解决问题"] },
+        { text: "很多人因为遇人不淑而表示对爱情失望，你认为", options: ["爱情使人盲目", "我对自己看人的眼光很自信", "大部分人都是傻X", "怎么办，被骗一万次还是想女人"] },
+        { text: "喜欢的人给你推荐了自己最喜欢的游戏，但你根本不感兴趣", options: ["她推荐的，是屎我都吃", "坦诚相告", "学习术语，假装玩过", "反将一军，向她安利自己喜欢的游戏"] },
+        { text: "你喜欢哪种类型的女人", options: ["天赋异禀，才华横溢之人", "思维跳跃，不按常理出牌之人", "勤能补拙，执着认真之人", "生性浪漫，不受规矩束缚之人"] },
+        { text: "交往半年后，女友神秘兮兮地问你要不要加入第三个人", options: ["立刻答应", "拒绝，并对女友心生芥蒂", "要看对方是不是自己喜欢的类型", "好恶心，直接跟女友分手"] },
+        { text: "女友跟别的女人跑了，你决定", options: ["必须想办法狠狠报复", "缘分尽了，随她去吧", "余情未了，等待回归", "悲伤地找女人打炮"] },
+        { text: "你对友谊和爱情的看法", options: ["爱情高于友谊，再好的友谊不过是爱情的过渡", "边界并不清晰，你也懒得区分", "友谊高于爱情", "不好说，需要具体到个人"] },
+        { text: "你偏向的炮友类型", options: ["性冷淡但经验丰富", "性欲强烈但笨手笨脚", "一起来入我", "入你们两个"] },
+        { text: "喜欢的人邀请你一起线上看A片，你会", options: ["性暗示？", "好恶心，完全不能接受", "好奇对方的口味", "主动推荐喜欢的片子"] },
+        { text: "和对方角色扮演，你希望扮演的角色", options: ["上门维修的水管工", "单纯朦胧的学生", "无依无靠的寡妇", "性感火辣的妓女"] },
+        { text: "你对性和爱的看法", options: ["有爱才有性", "性爱分离", "可以为了爱抛弃性", "可以为了性抛弃爱"] },
+        { text: "喜欢的年龄差", options: ["最好是同龄人", "比我大十岁以内", "比我大十岁到二十岁", "年龄无所谓，主要看喜不喜欢"] },
+        { text: "你更讨厌", options: ["对你好，但对所有人都一样好", "说话直来直去，不在意你的心情", "有些看不起你", "三观和你差别巨大"] },
+        { text: "爱你的人为了你争风吃醋，你觉得", options: ["表面不说，就暗爽", "你们不要再打了", "打起来打起来", "训狗，奖励优胜者"] }
+    ];
+
+    // 确保23题
+    while (QUESTIONS.length < 23) {
+        QUESTIONS.push({ text: "你更看重哪种品质？", options: ["真诚", "幽默", "独立", "温柔"] });
+    }
+    const FINAL_QS = QUESTIONS.slice(0, 23);
+
+    const RESULT_A = "你的无期迷途专属女友是：锅贴 恭喜你给自己挑选了无期迷途最强女友，打败了百分之九十九的竞争对手";
+    const RESULT_B = "你的无期迷途专属女友是：千灯盏 恭喜你选到了无期迷途最可爱的女友！什么？你说她是一只淫邪的史莱姆，只会往女人奶子里钻？nonono，本店史莱姆一经售出，概不退货！";
+
+    let selectedIndices = new Array(23).fill(-1);
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsArea');
+        if (!container) return;
+        container.innerHTML = '';
+
+        for (let i = 0; i < FINAL_QS.length; i++) {
+            const q = FINAL_QS[i];
+            const qDiv = document.createElement('div');
+            qDiv.className = 'question-item';
+            
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerHTML = `<span class="question-num">${i+1}.</span> ${q.text}`;
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options-list';
+            
+            q.options.forEach((opt, optIdx) => {
+                const optElem = document.createElement('div');
+                optElem.className = 'option';
+                if (selectedIndices[i] === optIdx) {
+                    optElem.classList.add('selected');
+                }
+                optElem.textContent = opt;
+                optElem.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    selectedIndices[i] = optIdx;
+                    refreshSingleQuestion(i);
+                });
+                optionsDiv.appendChild(optElem);
+            });
+            
+            qDiv.appendChild(qText);
+            qDiv.appendChild(optionsDiv);
+            container.appendChild(qDiv);
+        }
+    }
+
+    function refreshSingleQuestion(qIndex) {
+        const container = document.getElementById('questionsArea');
+        if (!container) return;
+        const questionItems = container.querySelectorAll('.question-item');
+        if (qIndex >= questionItems.length) return;
+        const targetItem = questionItems[qIndex];
+        const optionsList = targetItem.querySelector('.options-list');
+        if (!optionsList) return;
+        const optionDivs = optionsList.querySelectorAll('.option');
+        const currentSelected = selectedIndices[qIndex];
+        optionDivs.forEach((optDiv, idx) => {
+            if (idx === currentSelected) {
+                optDiv.classList.add('selected');
+            } else {
+                optDiv.classList.remove('selected');
+            }
+        });
+    }
+
+    function submitAndShowResult() {
+        const hasAllSelected = selectedIndices.every(idx => idx !== -1);
+        if (!hasAllSelected) {
+            if (confirm('还有题目未选择，确定要提交吗？')) {
+                for (let i = 0; i < selectedIndices.length; i++) {
+                    if (selectedIndices[i] === -1) {
+                        const randomOpt = Math.floor(Math.random() * FINAL_QS[i].options.length);
+                        selectedIndices[i] = randomOpt;
+                        refreshSingleQuestion(i);
+                    }
+                }
+            } else {
+                return;
+            }
+        }
+        
+        const firstChoice = selectedIndices[0];
+        let finalText = '';
+        if (firstChoice === 0) {
+            finalText = RESULT_A;
+        } else {
+            finalText = RESULT_B;
+        }
+        
+        const resultArea = document.getElementById('resultArea');
+        const resultContent = document.getElementById('resultContent');
+        resultContent.innerHTML = finalText;
+        resultArea.classList.add('show');
+        
+        setTimeout(() => {
+            resultArea.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 100);
+    }
+    
+    function resetTest() {
+        selectedIndices.fill(-1);
+        renderQuestions();
+        const resultArea = document.getElementById('resultArea');
+        resultArea.classList.remove('show');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function init() {
+        renderQuestions();
+        document.getElementById('submitBtn').addEventListener('click', submitAndShowResult);
+        document.getElementById('resetBtn').addEventListener('click', resetTest);
+    }
+    
+    init();
+</script>
+</body>
+</html>
